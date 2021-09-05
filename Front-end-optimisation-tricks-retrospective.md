@@ -20,7 +20,6 @@ This was a braindead mistake. For a NodeJS app deployed on Heroku, if a start up
 
 ### What's wrong with the development server?
 - the bundle is not minimised
-- 
 - the scripts are not named with hash (bad for caching)
 
 ### Changes required
@@ -100,3 +99,7 @@ Loading all content directly from Heroku across the globe is slow. What if someo
 # Takeaways
 1. Be careful not to commit trivial mistakes
 2. $$$ is the most powerful weapon in this battle of optimisation
+
+# Further enhancement - how can we optimise the 2nd+ load
+- Cache policy
+- HSTS (this is more for security actually)
