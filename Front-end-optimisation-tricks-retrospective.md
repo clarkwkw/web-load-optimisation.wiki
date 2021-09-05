@@ -16,6 +16,7 @@ This was a braindead mistake. For a NodeJS app deployed on Heroku, if a start up
 
 ### What's wrong with the development server?
 - the bundle is not minimised
+- 
 - the scripts are not named with hash (bad for caching)
 
 ### How to fix?
@@ -27,3 +28,8 @@ Explicitly specify start up command as `serve -s build` ([MR](https://github.com
 | [Before](https://www.webpagetest.org/result/210905_AiDcMA_404208df030e4fe64c30322d4c0e5038/)        | 5.041s                                 | 1573KB                                       |
 | [After](https://www.webpagetest.org/result/210905_BiDcFV_86a2989815c911af5d02521802674654/)         | 2.429s                                 | 744KB                                        |
 
+## 2. Bundle optimisation
+
+- [Code splitting](https://reactjs.org/docs/code-splitting.html): When your website becomes large, you will have more screens in the project. However, for each visit, the user only needs to look at few of them. If we transmit the JS of all screens, we are wasting bandwidth and time.
+
+- [Tree shaking](https://webpack.js.org/guides/tree-shaking/): Most of the time when we import a dependency, we are only using a few functions out of the whole library. "Tree shaking" here means removing the unused part of the dependency, which is usually automatically done by webpack included in react scripts. But it is *not* the case for lodash.
