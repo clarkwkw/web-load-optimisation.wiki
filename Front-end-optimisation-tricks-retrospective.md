@@ -87,7 +87,8 @@ Changing Heroku buildstack. [MR](https://github.com/clarkwkw/web-load-optimisati
 Loading all content directly from Heroku across the globe is slow. What if someone can help serve the static assets form a closer location?
 
 ### Changes required
-1. Set up a CDN with AWS that caches static contents:
+1. Set up a CDN with AWS that caches static contents
+![AWS CDN config](https://github.com/clarkwkw/web-load-optimisation/blob/master/docs/cdn%20config.png)
 2. Specify the environment variable `PUBLIC_URL` of the app to be the domain of the CDN.
 
 ### Performance
