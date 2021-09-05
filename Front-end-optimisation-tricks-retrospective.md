@@ -55,7 +55,7 @@ For loading a React powered webpage, the browser has to go through (roughly) the
 6. Once the font is loaded, start rendering
 
 ### Changes required
-One possible optimisation here is to pre-load the font. ([MR](https://github.com/clarkwkw/web-load-optimisation/pull/14/files))
+For most cases, font could be loaded without waiting for the JS bundle. ([MR](https://github.com/clarkwkw/web-load-optimisation/pull/14/files))
 
 ### Performance
 |               | Time taken for largest contentful paint| File size transmitted till document complete | 
@@ -63,3 +63,11 @@ One possible optimisation here is to pre-load the font. ([MR](https://github.com
 | [Before](https://www.webpagetest.org/result/210905_BiDc8B_49e909fcf76ccad10da064f3ee4bfbcf/)         | 2.388s                                 | 725KB                                        |
 | [After](https://www.webpagetest.org/result/210905_BiDc2G_5823cf73bf17b8ea692ea618d4378104/)         | 2.324s                                 | 725KB                                        |
 
+## 5. Use Nginx instead of `serve` to serve static files
+For our project, the front end is rendered on client side. So all the front end assets are static and a NodeJS server is not necessary.
+Benefits of using Nginx ([Stackoverflow discussion](https://stackoverflow.com/questions/9967887/node-js-itself-or-nginx-frontend-for-serving-static-files)):
+- Slightly faster for individual users: Nginx is implemented in C and directly makes use of system calls to transmit files
+- Scale better for concurrent requests
+
+### Changes required
+Changing Heroku buildstack. [MR](https://github.com/clarkwkw/web-load-optimisation/pull/15/files)
