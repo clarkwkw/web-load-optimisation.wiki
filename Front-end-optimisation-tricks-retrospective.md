@@ -9,6 +9,10 @@ As the platform is already live, it is not possible to undo the changes one by o
 - A Heroku account with a personal pipeline linked to the Github repository
 - An AWS account
 
+## Performance measurement
+- Loading the webpage with webpagetest.org from a EC2 instance in Hong Kong with Chrome
+- Measure time taken for largest contentful paint and file size transmitted till document complete
+
 # Tricks
 
 ## 1. Serve production build instead of development build
@@ -71,3 +75,27 @@ Benefits of using Nginx ([Stackoverflow discussion](https://stackoverflow.com/qu
 
 ### Changes required
 Changing Heroku buildstack. [MR](https://github.com/clarkwkw/web-load-optimisation/pull/15/files)
+
+### Performance
+|               | Time taken for largest contentful paint| File size transmitted till document complete | 
+| ------------- | -------------                          |-------------                                 |
+| [Before](https://www.webpagetest.org/result/210905_BiDc2G_5823cf73bf17b8ea692ea618d4378104/)         | 2.324s                                 | 725KB                                        |
+| [After](https://www.webpagetest.org/result/210905_BiDc5R_f60a83b91904c9e9a2707b343fe0e546/)         | 2.314s                                 | 738KB                                        |
+
+
+## 6. Content Distribution Network (CDN) 
+Loading all content directly from Heroku across the globe is slow. What if someone can help serve the static assets form a closer location?
+
+### Changes required
+1. Set up a CDN with AWS that caches static contents:
+2. Specify the environment variable `PUBLIC_URL` of the app to be the domain of the CDN.
+
+### Performance
+|               | Time taken for largest contentful paint| File size transmitted till document complete | 
+| ------------- | -------------                          |-------------                                 |
+| [Before](https://www.webpagetest.org/result/210905_BiDc5R_f60a83b91904c9e9a2707b343fe0e546/)         | 2.314s                                 | 738KB                                        |
+| [After](https://www.webpagetest.org/result/210905_AiDcG7_1197485336082b1c8f684baa9c6c3335/)         | 1.856s                                 | 738KB                                        |
+
+# Takeaways
+1. Be careful not to commit trivial mistakes
+2. $$$ is the most powerful weapon in this battle of optimisation
