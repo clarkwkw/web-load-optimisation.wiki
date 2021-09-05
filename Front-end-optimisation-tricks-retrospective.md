@@ -18,7 +18,12 @@ This was a braindead mistake. For a NodeJS app deployed on Heroku, if a start up
 - the bundle is not minimised
 - the scripts are not named with hash (bad for caching)
 
-## How to fix?
+### How to fix?
 Explicitly specify start up command as `serve -s build` ([MR](https://github.com/clarkwkw/web-load-optimisation/pull/12/files)).
 
-## Performance
+### Performance
+|               | Time taken for largest contentful paint| File size transmitted till document complete | 
+| ------------- | -------------                          |-------------                                 |
+| [Before](https://www.webpagetest.org/result/210905_AiDcMA_404208df030e4fe64c30322d4c0e5038/)        | 5.041s                                 | 1573KB                                       |
+| [After](https://www.webpagetest.org/result/210905_BiDcFV_86a2989815c911af5d02521802674654/)         | 2.429s                                 | 744KB                                        |
+
