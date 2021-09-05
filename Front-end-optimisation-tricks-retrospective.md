@@ -19,7 +19,7 @@ This was a braindead mistake. For a NodeJS app deployed on Heroku, if a start up
 - 
 - the scripts are not named with hash (bad for caching)
 
-### How to fix?
+### Changes required
 Explicitly specify start up command as `serve -s build` ([MR](https://github.com/clarkwkw/web-load-optimisation/pull/12/files)).
 
 ### Performance
@@ -34,7 +34,7 @@ Explicitly specify start up command as `serve -s build` ([MR](https://github.com
 
 - [Tree shaking](https://webpack.js.org/guides/tree-shaking/): Most of the time when we import a dependency, we are only using a few functions out of the whole library. "Tree shaking" here means removing the unused part of the dependency, which is usually automatically done by webpack included in react scripts. But it is *not* the case for lodash. ([Stackoverflow Q&A](https://stackoverflow.com/questions/58741044/why-webpack-doesnt-tree-shake-the-lodash-when-using-import-as))
 
-### How to fix?
+### Changes required
 [MR](https://github.com/clarkwkw/web-load-optimisation/pull/13/files)
 
 ### Performance
@@ -42,3 +42,24 @@ Explicitly specify start up command as `serve -s build` ([MR](https://github.com
 | ------------- | -------------                          |-------------                                 |
 | [Before](https://www.webpagetest.org/result/210905_BiDcFV_86a2989815c911af5d02521802674654/)         | 2.429s                                 | 744KB                                        |
 | [After](https://www.webpagetest.org/result/210905_BiDc8B_49e909fcf76ccad10da064f3ee4bfbcf/)         | 2.388s                                 | 725KB                                        |
+
+## 3. Preloading/pre-connecting
+
+For loading a React powered webpage, the browser has to go through (roughly) these steps:
+1. DNS lookup
+2. Connect to target server
+2. Promote to HTTPS connection
+3. Download HTML
+4. While receiving HTML, parse the already received part. Once the `<script>` tag is parsed, start loading the Javascript bundle
+5. Once the main chunk of the bundle is loaded and if there is a reference to font files, start loading them
+6. Once the font is loaded, start rendering
+
+### Changes required
+One possible optimisation here is to pre-load the font. ([MR](https://github.com/clarkwkw/web-load-optimisation/pull/14/files))
+
+### Performance
+|               | Time taken for largest contentful paint| File size transmitted till document complete | 
+| ------------- | -------------                          |-------------                                 |
+| [Before](https://www.webpagetest.org/result/210905_BiDc8B_49e909fcf76ccad10da064f3ee4bfbcf/)         | 2.388s                                 | 725KB                                        |
+| [After](https://www.webpagetest.org/result/210905_BiDc2G_5823cf73bf17b8ea692ea618d4378104/)         | 2.324s                                 | 725KB                                        |
+
