@@ -100,6 +100,8 @@ Loading all content directly from Heroku across the globe is slow. What if someo
 1. Be careful not to commit trivial mistakes
 2. $$$ is the most powerful weapon in this battle of optimisation
 
-# Further enhancement - how can we optimise the 2nd+ load
-- Cache policy
-- HSTS (this is more for security actually)
+# Further enhancement
+- Optimisation on the 2nd+ load
+  - Cache policy
+  - HSTS (this is more for security actually)
+- Brotli over gzip
