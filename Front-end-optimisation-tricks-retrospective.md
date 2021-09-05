@@ -32,4 +32,13 @@ Explicitly specify start up command as `serve -s build` ([MR](https://github.com
 
 - [Code splitting](https://reactjs.org/docs/code-splitting.html): When your website becomes large, you will have more screens in the project. However, for each visit, the user only needs to look at few of them. If we transmit the JS of all screens, we are wasting bandwidth and time.
 
-- [Tree shaking](https://webpack.js.org/guides/tree-shaking/): Most of the time when we import a dependency, we are only using a few functions out of the whole library. "Tree shaking" here means removing the unused part of the dependency, which is usually automatically done by webpack included in react scripts. But it is *not* the case for lodash.
+- [Tree shaking](https://webpack.js.org/guides/tree-shaking/): Most of the time when we import a dependency, we are only using a few functions out of the whole library. "Tree shaking" here means removing the unused part of the dependency, which is usually automatically done by webpack included in react scripts. But it is *not* the case for lodash. ([Stackoverflow Q&A](https://stackoverflow.com/questions/58741044/why-webpack-doesnt-tree-shake-the-lodash-when-using-import-as))
+
+### How to fix?
+[MR](https://github.com/clarkwkw/web-load-optimisation/pull/13/files)
+
+### Performance
+|               | Time taken for largest contentful paint| File size transmitted till document complete | 
+| ------------- | -------------                          |-------------                                 |
+| [Before](https://www.webpagetest.org/result/210905_BiDcFV_86a2989815c911af5d02521802674654/)         | 2.429s                                 | 744KB                                        |
+| [After](https://www.webpagetest.org/result/210905_BiDc8B_49e909fcf76ccad10da064f3ee4bfbcf/)         | 2.388s                                 | 725KB                                        |
